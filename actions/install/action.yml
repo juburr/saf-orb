@@ -46,9 +46,9 @@ inputs:
     default: strict
   version:
     description: >
-      Version of the SAF CLI to install, such as 1.7.0. A leading "v" is
+      Version of the SAF CLI to install, such as 1.8.0. A leading "v" is
       ignored, and environment variables are expanded.
-    default: "1.7.0"
+    default: "1.8.0"
 
 runs:
   using: composite

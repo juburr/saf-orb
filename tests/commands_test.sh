@@ -506,7 +506,7 @@ check "threshold: refuses a compliance over 100" rc_is 2
 template "failed.total.max: two"
 check "threshold: refuses a value that isn't a whole number" rc_is 2
 template "failed.critical.controls: []"
-check "threshold: refuses an empty control list, which the SAF CLI always fails" rc_is 2
+check "threshold: refuses an empty control list, which the SAF CLI before 1.8.0 always fails" rc_is 2
 check "threshold: suggests a max of 0" said "set failed.critical.max: 0 instead"
 template "failed.total: 3"$'\n'"failed.total.max: 4"
 check "threshold: refuses an exact count with a minimum or maximum" rc_is 2

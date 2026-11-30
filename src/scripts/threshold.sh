@@ -189,7 +189,7 @@ while IFS=$'\t' read -r kind key value; do
         X) usage "${TEMPLATE_FROM}: ${key}${value:+ ${value}}" ;;
         N) usage "${TEMPLATE_FROM}: ${key} has no value." ;;
         E)
-            usage "${TEMPLATE_FROM}: ${key} is an empty list, which the SAF CLI fails whatever the results hold." \
+            usage "${TEMPLATE_FROM}: ${key} is an empty list, which the SAF CLI before 1.8.0 fails whatever the results hold." \
                 "To require that a status and severity has no controls, set ${key%.controls}.max: 0 instead."
             ;;
         S)
