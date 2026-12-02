@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
 # Downloads the SAF CLI's own sample data, which the CI jobs run the orb on,
-# from the mitre/saf repository at the commit SAF CLI 1.7.0 was built from:
+# from the mitre/saf repository at the commit SAF CLI 1.8.0 was built from:
 # results of the tools convert reads, HDF results, and threshold templates
 # the SAF CLI's own tests use with them.
 #
@@ -15,7 +15,7 @@ if [[ $# -ne 1 ]]; then
     exit 2
 fi
 DIR=$1
-COMMIT=377c0f566d4e02ba756d214d47c2682cd92823c7
+COMMIT=2832f77e4e28eb8ea7e3b5d9be02c3d5008260e6
 BASE="https://raw.githubusercontent.com/mitre/saf/${COMMIT}/test/sample_data"
 FILES=(
     sarif/sample_input_report/sarif_input.sarif

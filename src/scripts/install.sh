@@ -850,6 +850,8 @@ orb_install_main() {
 # and the signed Node.js release. 1.6.0 has none: npm's 1.6.0 was built from
 # a commit its tag doesn't point to, so its packages can't be tied to it.
 declare -A sha512sums=(
+    ["1.8.0/amd64"]="17bbc677f0d43d6edf98acf000384d8966596bc51e345ffa2d9f647f190beeb36aa5f97a5bb7d69c5f4cb40b6b118cbe0920f7c8b09f5e2552a733a5611edd8c"
+    ["1.8.0/arm64"]="06fdbde8208e4ebd1f4d8c44f0fa6b98a50093ae5729f340db2cec963db89f875b88340919a5314024e6a9a9a550908e4a9dc124430efdc791502a424032d041"
     ["1.7.0/amd64"]="2c8cacd5f217f0f970816199965161f0b11e35a2158441365ee0746144808252dbe094faaa7d4a8ee79df92d172aad78deaf3fb1873ba1db614e33157f2dd6cb"
     ["1.7.0/arm64"]="f9d947c213ffbabb45173cd27ad04821829aa4907a7904fdf3d12d2b53117bc0b1b81435e6aafc5e6bdb567e7e3de9d5d7c1c00bd419fb3e3e3ea99034b34ccf"
     ["1.5.3/amd64"]="3165ac322a8ae20b3169e10398b7ddbc0c55b072da1147ac06fdf11a9b8fd27c6890c63cb35652ee5e7ab1dc6664e40937301a5a2b45cd72774ab3c2331105d7"

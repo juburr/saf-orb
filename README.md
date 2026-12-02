@@ -17,7 +17,7 @@ JUnit for test tabs · Run records · API keys never on a command line · No `su
 [![CircleCI Community](https://img.shields.io/badge/community-CircleCI%20Discuss-343434.svg)](https://discuss.circleci.com/c/ecosystem/orbs)
 
 ![CircleCI orb and GitHub Actions](https://img.shields.io/badge/CI-CircleCI%20%7C%20GitHub%20Actions-126ED3?style=for-the-badge)
-![SAF CLI 1.5.3 and 1.7.0](https://img.shields.io/badge/SAF%20CLI-1.5.3%20%7C%201.7.0-005B94?style=for-the-badge)
+![SAF CLI 1.5.3, 1.7.0 and 1.8.0](https://img.shields.io/badge/SAF%20CLI-1.5.3%20%7C%201.7.0%20%7C%201.8.0-005B94?style=for-the-badge)
 ![amd64 and arm64](https://img.shields.io/badge/arch-amd64%20%7C%20arm64-0EA5E9?style=for-the-badge&logo=linux&logoColor=white)
 ![SHA-512 verified by default](https://img.shields.io/badge/SHA--512-strict%20by%20default-16A34A?style=for-the-badge)
 ![No sudo required](https://img.shields.io/badge/sudo-not%20required-DB2777?style=for-the-badge)
@@ -100,7 +100,7 @@ flowchart LR
 version: 2.1
 
 orbs:
-  saf: juburr/saf-orb@0.2.0
+  saf: juburr/saf-orb@0.2.1
 
 jobs:
   scan:
@@ -139,13 +139,13 @@ jobs:
           persist-credentials: false
       - name: Scan with Grype
         run: grype dir:. -o json > grype.json
-      - uses: juburr/saf-orb/actions/install@v0.2.0
-      - uses: juburr/saf-orb/actions/convert@v0.2.0
+      - uses: juburr/saf-orb/actions/install@v0.2.1
+      - uses: juburr/saf-orb/actions/convert@v0.2.1
         with:
           from: anchoregrype
           input: grype.json
-      - uses: juburr/saf-orb/actions/summary@v0.2.0
-      - uses: juburr/saf-orb/actions/threshold@v0.2.0
+      - uses: juburr/saf-orb/actions/summary@v0.2.1
+      - uses: juburr/saf-orb/actions/threshold@v0.2.1
         with:
           template_inline: "{failed.critical.max: 0}, {failed.high.max: 0}"
 ```
@@ -225,7 +225,7 @@ Every parameter that names a value expands environment variables, except `output
 
 | Parameter | Default | Description |
 |---|---|---|
-| `version` | `1.7.0` | The SAF CLI release to install. |
+| `version` | `1.8.0` | The SAF CLI release to install. |
 | `verify_checksums` | `strict` | `strict` refuses a release the table doesn't list, before downloading; `known_versions` installs it unverified, with a warning; `false` verifies nothing. |
 | `install_path` | `$HOME/.saf-orb` | The installation's root; its `bin`, which holds only the `saf` launcher, goes on the `PATH` of later steps. |
 | `caching` | `true` | Cache the verified release between jobs. |
@@ -304,12 +304,12 @@ Every command has a composite action of the same name, with the same inputs and 
 
 | Action | Command |
 |---|---|
-| `juburr/saf-orb/actions/install@v0.2.0` | `install` |
-| `juburr/saf-orb/actions/convert@v0.2.0` | `convert` |
-| `juburr/saf-orb/actions/threshold@v0.2.0` | `threshold` |
-| `juburr/saf-orb/actions/summary@v0.2.0` | `summary` |
-| `juburr/saf-orb/actions/export@v0.2.0` | `export` |
-| `juburr/saf-orb/actions/upload_heimdall@v0.2.0` | `upload_heimdall` |
+| `juburr/saf-orb/actions/install@v0.2.1` | `install` |
+| `juburr/saf-orb/actions/convert@v0.2.1` | `convert` |
+| `juburr/saf-orb/actions/threshold@v0.2.1` | `threshold` |
+| `juburr/saf-orb/actions/summary@v0.2.1` | `summary` |
+| `juburr/saf-orb/actions/export@v0.2.1` | `export` |
+| `juburr/saf-orb/actions/upload_heimdall@v0.2.1` | `upload_heimdall` |
 
 What one action exports, later steps see, as with CircleCI's `BASH_ENV`, so `SAF_HDF_FILES` reaches the actions after `convert`. A few differences:
 
@@ -332,7 +332,7 @@ What one action exports, later steps see, as with CircleCI's `BASH_ENV`, so `SAF
 ## 💻 Supported Platforms
 
 - **Executors.** Linux on amd64 or arm64, with bash 4, curl or wget, tar, jq, and `dpkg-deb` or `ar` with `zstd` or `xz`: `cimg/base`, CircleCI's machine images, and GitHub's Ubuntu runners. No Node.js is needed.
-- **SAF CLI.** 1.7.0 (the default, with Node.js 22) and 1.5.3 (with Node.js 20, past its end of life). 1.5.3 has no `checkov` converter and no `html` export. CI tests 1.7.0 on both architectures, and 1.5.3's install.
+- **SAF CLI.** 1.8.0 (the default, with Node.js 24), 1.7.0 (with Node.js 22) and 1.5.3 (with Node.js 20, past its end of life). 1.5.3 has no `checkov` converter and no `html` export. CI tests 1.8.0 on both architectures, and 1.5.3's install.
 
 ## 🔑 Mirrors That Need a Login
 
@@ -360,7 +360,7 @@ An entry the install can't use as curl would, one without a login or password or
 
 ## 🔐 Checksum Verification
 
-`install.sh` holds the SHA-512 of the SAF CLI's Debian packages for Linux amd64 and arm64, for **1.7.0** and **1.5.3**. The packages carry no signature of their own, so each entry was added only after `src/scripts/install_hash.sh` checked the package against what is signed:
+`install.sh` holds the SHA-512 of the SAF CLI's Debian packages for Linux amd64 and arm64, for **1.8.0**, **1.7.0** and **1.5.3**. The packages carry no signature of their own, so each entry was added only after `src/scripts/install_hash.sh` checked the package against what is signed:
 
 1. **The npm package** `@mitre/saf` of that version: its registry signature and SLSA provenance (`npm audit signatures`), and that the provenance names `mitre/saf`'s release workflow, the release's tag (or a branch at the commit the tag points to), and a commit.
 2. **The package's files are the npm package's**, the lockfile is the one at that commit, and every file under `node_modules` is in the npm tarball of the version the lockfile pins, with the integrity hash it pins. Every package the lockfile installs is there, and nothing else is: no other files, and no links but npm's own.
